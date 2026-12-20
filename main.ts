@@ -10,8 +10,8 @@ const entry =
   "Mama, tell my eyes it's bedtime — I'll sleep when they do, but they only listen to you.";
 
 function validate(text: string): void {
-  if (text.trim().length === 0) {
-    throw new Error("entry must not be only whitespace");
+  if (text.trim().length === 0 || text !== text.trim()) {
+    throw new Error("entry must not be only whitespace or padded");
   }
   if (text.length < 1 || text.length > 118) {
     throw new Error(`entry must be 1-118 characters, got ${text.length}`);
