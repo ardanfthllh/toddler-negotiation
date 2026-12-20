@@ -19,6 +19,9 @@ function validate(text: string): void {
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("entry must stay truly one line");
   }
+  if (/[\t\u0000-\u001f\u007f]/.test(text)) {
+    throw new Error("entry must not contain tab or control characters");
+  }
 }
 
 function outputDir(): string {
